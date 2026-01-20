@@ -3,6 +3,7 @@ import LoginView from './Views/LoginView.vue'
 import HomeView from './Views/HomeView.vue'
 import RegisterView from './Views/RegisterView.vue'
 import { auth } from '../firebase/config'
+import CreatePostView from './Views/createPostView.vue'
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -26,6 +27,12 @@ const router = createRouter({
       name: 'home',
       path: '/home',
       component: HomeView,
+      meta: {requiresAuth: true}
+    },
+    {
+      name: 'createPost',
+      path: '/createPost',
+      component:CreatePostView,
       meta: {requiresAuth: true}
     }
 
